@@ -275,7 +275,8 @@ export default function PerfLab() {
           Query <span className="font-display italic font-normal text-[#ef4d23]">Performance</span> Lab
         </h1>
         <p className="text-muted-foreground mt-3 text-sm md:text-base max-w-3xl leading-relaxed">
-          Six queries that were fine on a few thousand rows and stopped being fine at{' '}
+          {data.cases.length === 6 ? 'Six' : data.cases.length === 7 ? 'Seven' : data.cases.length}{' '}
+          queries that were fine on a few thousand rows and stopped being fine at{' '}
           {Number(data.dataset.orders).toLocaleString()}. Each one runs live, both ways, and reports
           PostgreSQL's own execution time rather than wall clock — so the numbers measure the database,
           not the round trip to it. Every "before" here is a pattern that was genuinely in this codebase
