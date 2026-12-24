@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 import logging
 import uuid
 from datetime import datetime, timezone

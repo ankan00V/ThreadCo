@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 # Compile every backend module with a real Python 3.11 interpreter.
 #
 # This exists because ast.parse(..., feature_version=(3, 11)) DOES NOT catch

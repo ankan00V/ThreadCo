@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 """
 Defence-in-depth for the browser-facing SQL surface.
 

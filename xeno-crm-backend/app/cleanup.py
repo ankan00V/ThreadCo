@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker

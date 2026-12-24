@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import React, { useRef, useState } from 'react';
 import { Upload, Volume2, Trash2, CheckCircle2, AlertTriangle, FileSpreadsheet } from 'lucide-react';
 import Loader from '../components/Loader';

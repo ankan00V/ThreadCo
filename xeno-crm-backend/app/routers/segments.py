@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 """
 Segment routes — AI-powered audience generation, listing, and detail.
 """

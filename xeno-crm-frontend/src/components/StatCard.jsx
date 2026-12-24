@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import AnimatedCounter from './AnimatedCounter';
 import { motion } from "motion/react";
 

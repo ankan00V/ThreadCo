@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 """
 AI layer for Xeno CRM — powered by NVIDIA NIM (OpenAI-compatible).
 

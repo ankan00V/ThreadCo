@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import React, { useEffect, useState } from 'react';
 import { Play, Trophy, AlertTriangle } from 'lucide-react';
 import Loader from './Loader';

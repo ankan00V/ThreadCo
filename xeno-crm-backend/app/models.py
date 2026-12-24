@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 """
 SQLAlchemy ORM models for Xeno CRM.
 

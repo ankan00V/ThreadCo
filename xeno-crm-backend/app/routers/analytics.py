@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 """Evidence-backed analytics and safe query diagnostics for ThreadCo."""
 
 from __future__ import annotations

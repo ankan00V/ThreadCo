@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import React, { useState, useEffect } from 'react';
 import Loader from '../components/Loader';
 import { Search, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';

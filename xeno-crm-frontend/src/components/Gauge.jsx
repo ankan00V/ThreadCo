@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import React, { useEffect, useState } from 'react';
 
 const Gauge = ({ value = 0, color = "#ef4d23", showLabels = false, min = "", max = "" }) => {

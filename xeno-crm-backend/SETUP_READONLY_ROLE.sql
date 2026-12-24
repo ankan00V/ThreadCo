@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 -- Least-privilege role for the public SQL console.
 --
 -- The console on /workbench lets a reviewer run their own SELECT against the

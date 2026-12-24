@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 """
 Seed script for Xeno CRM — populates the database with realistic ThreadCo data.
 

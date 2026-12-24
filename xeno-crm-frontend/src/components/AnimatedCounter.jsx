@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import { useRef } from "react";
 import { useInView, animate } from "motion/react";
 

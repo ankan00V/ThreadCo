@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import React, { useEffect, useState } from 'react';
 import { Table2, KeyRound, ChevronRight } from 'lucide-react';
 import { getPerfSchema } from '../api';

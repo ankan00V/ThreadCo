@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Ankan Ghosh
+// All rights reserved.
+
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Globe, ChevronDown, Activity, Users, Filter, Send } from 'lucide-react';

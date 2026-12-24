@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 name: CI
 
 # Runs on the Python version Render runs (3.11), because that is the whole point:

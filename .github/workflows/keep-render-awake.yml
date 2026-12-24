@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 name: Warm the Render backend (manual)
 
 # NOT on a schedule, deliberately.

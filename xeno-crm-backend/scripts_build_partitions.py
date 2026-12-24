@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Ankan Ghosh
+# All rights reserved.
+
 """
 Build a partitioning demonstration: the same rows, stored two ways.
 
