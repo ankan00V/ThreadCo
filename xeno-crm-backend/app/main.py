@@ -82,7 +82,8 @@ origins = [
     "http://localhost:5173", 
     "http://localhost:5174", 
     "http://localhost:3000",
-    "https://thread-co-beige.vercel.app"
+    "https://thread-co-beige.vercel.app",
+    "https://thethreadco.vercel.app",
 ]
 frontend_url = os.getenv("FRONTEND_URL")
 if frontend_url:

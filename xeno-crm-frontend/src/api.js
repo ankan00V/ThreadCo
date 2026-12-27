@@ -3,7 +3,19 @@
 
 import axios from 'axios';
 
-const BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const LOCAL_API_URL = "http://localhost:8000";
+const PRODUCTION_API_URL = "https://threadco-api.onrender.com";
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+const isLocalApiUrl = (url) => {
+  try {
+    return ["localhost", "127.0.0.1"].includes(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+};
+const BASE = import.meta.env.PROD
+  ? (!configuredApiUrl || isLocalApiUrl(configuredApiUrl) ? PRODUCTION_API_URL : configuredApiUrl)
+  : (configuredApiUrl || LOCAL_API_URL);
 
 const api = axios.create({
   baseURL: BASE,
