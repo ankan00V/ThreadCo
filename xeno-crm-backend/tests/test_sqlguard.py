@@ -80,7 +80,7 @@ def test_ai_client_is_not_built_at_import():
     """A missing LLM key must cost the AI features, not the whole service.
 
     The OpenAI constructor raises without a key. Building it at module level
-    meant an unset NVIDIA_API_KEY took every endpoint down at startup, including
+    meant an unset GROQ_API_KEY took every endpoint down at startup, including
     the ones that never touch the LLM. CI caught this on a runner with no key.
     """
     import app.ai as ai

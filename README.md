@@ -273,7 +273,7 @@ For scaling limits, the partitioning analysis, and what would move to a columnar
 | Backend | Python 3.11, FastAPI, SQLAlchemy 2.0, Pydantic |
 | Database | Neon Serverless Postgres 18 (`pg_trgm`, materialized views) |
 | ML | scikit-learn (random forest, offline — see `requirements-ml.txt`) |
-| LLM | NVIDIA NIM, `nvidia/llama-3.1-nemotron-ultra-253b-v1` |
+| LLM | Groq, automatically selects a supported available model |
 | Deployment | Render (API), Vercel (frontend) |
 
 `requirements-ml.txt` is deliberately separate: the API never imports pandas or scikit-learn, and

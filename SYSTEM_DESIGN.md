@@ -161,7 +161,7 @@ retention conclusions could be acted on, and the app says so on the page where t
 
 ## 7. AI-assisted development
 
-The LLM (NVIDIA NIM, Nemotron) was used for scaffolding — route boilerplate, Recharts configuration,
+The LLM (Groq, with model discovery at runtime) was used for scaffolding — route boilerplate, Recharts configuration,
 the channel state machine's first draft. It was not used for the parts that required judgment, and
 two of its outputs were rejected outright:
 
