@@ -2,7 +2,7 @@
 # All rights reserved.
 
 """
-AI layer for Xeno CRM — powered by NVIDIA NIM (OpenAI-compatible).
+AI layer for Xeno CRM — powered by Groq (OpenAI-compatible).
 
 Three capabilities:
   generate_segment  — NL query → structured filters + matching customers
@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import APIError, OpenAI
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -32,19 +32,22 @@ load_dotenv()
 logger = logging.getLogger("xeno-crm.ai")
 
 # ---------------------------------------------------------------------------
-# NVIDIA NIM client (OpenAI-compatible)
+# Groq client (OpenAI-compatible)
 # ---------------------------------------------------------------------------
 
-_model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3-super-120b-a12b")
+# Prefer the stronger model while it remains high-throughput; fall back to the
+# faster smaller model when the stronger one is not available to this API key.
+_MODEL_PREFERENCE = ("openai/gpt-oss-120b", "openai/gpt-oss-20b")
 
 # Built on first use, not at import.
 #
 # The OpenAI constructor raises when it has no key, so building it at module
-# level meant a missing or blank NVIDIA_API_KEY took the whole service down at
+# level meant a missing or blank GROQ_API_KEY took the whole service down at
 # startup — every endpoint, including the ones that never touch the LLM. CI
 # caught exactly that on a runner with no key set. Deferring it means an
 # unconfigured key costs you the AI features and nothing else.
 _client: OpenAI | None = None
+_model: str | None = None
 
 
 class AIUnavailable(RuntimeError):
@@ -52,39 +55,58 @@ class AIUnavailable(RuntimeError):
 
 
 def ai_available() -> bool:
-    return bool(os.getenv("NVIDIA_API_KEY"))
+    return bool(os.getenv("GROQ_API_KEY"))
 
 
 def _get_client() -> OpenAI:
     global _client
     if _client is None:
-        api_key = os.getenv("NVIDIA_API_KEY")
+        api_key = os.getenv("GROQ_API_KEY")
         if not api_key:
             raise AIUnavailable(
-                "NVIDIA_API_KEY is not configured, so AI drafting is unavailable. "
+                "GROQ_API_KEY is not configured, so AI drafting is unavailable. "
                 "Everything else in the service works without it."
             )
         _client = OpenAI(
-            base_url=os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1"),
+            base_url=os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
             api_key=api_key,
         )
     return _client
 
 
+def _get_model_from_ids(available_models: set[str]) -> str:
+    for model in _MODEL_PREFERENCE:
+        if model in available_models:
+            return model
+    raise AIUnavailable("No supported Groq chat model is available for this API key.")
+
+
+def _get_model(client: OpenAI) -> str:
+    global _model
+    if _model is None:
+        try:
+            available_models = {model.id for model in client.models.list().data}
+        except APIError as exc:
+            raise AIUnavailable(
+                "Could not discover available Groq models. Check GROQ_API_KEY and Groq availability."
+            ) from exc
+
+        _model = _get_model_from_ids(available_models)
+    return _model
+
+
 def _call_llm(system_prompt: str, user_message: str) -> str:
     """Synchronous LLM call — run via asyncio.to_thread from async context."""
-    response = _get_client().chat.completions.create(
-        model=_model,
+    client = _get_client()
+    response = client.chat.completions.create(
+        model=_get_model(client),
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_message},
         ],
         temperature=0.7,
         top_p=0.95,
-        max_tokens=4096,
-        # The selected Nemotron model supports a thinking mode.  This service
-        # consumes strict JSON, so reasoning must stay out of message.content.
-        extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+        max_completion_tokens=4096,
     )
     content = response.choices[0].message.content or ""
     return content.strip()

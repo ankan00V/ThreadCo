@@ -98,7 +98,7 @@ export default function Sidebar() {
           </span>
           <span className="ml-auto text-xs"
             style={{ color: "rgba(255,255,255,0.3)" }}>
-            NIM
+            Groq
           </span>
         </div>
 
